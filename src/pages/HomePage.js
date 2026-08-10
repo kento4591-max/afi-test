@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo } from "react";
 import { PRODUCTS, getImage } from "../data/products";
-import Stars from "../components/Stars";
 
 function rankClass(rank) {
   if (rank === 1) return "gold";
@@ -11,12 +10,12 @@ function rankClass(rank) {
 
 function HomePage() {
   useEffect(() => {
-    document.title = "プロテインおすすめ人気ランキング10選【2026年最新版】";
+    document.title = "楽天売れ筋プロテインランキングTOP10";
     const meta = document.getElementById("meta-desc");
     if (meta) {
       meta.setAttribute(
         "content",
-        "市販プロテイン10商品を、溶けやすさ・味・コスパの観点で比較したおすすめ人気ランキングです。ホエイ・ソイ・ピープロテインまで幅広く紹介します。"
+        "楽天市場で人気のプロテイン売れ筋商品10点を比較したランキングです。特徴・香り・価格の目安をまとめて紹介し、各商品の楽天ページにもリンクしています。"
       );
     }
     window.scrollTo(0, 0);
@@ -28,27 +27,27 @@ function HomePage() {
     <main>
       <section className="hero">
         <div className="wrap">
-          <p className="eyebrow">PROTEIN RANKING 2026</p>
-          <h1>プロテインおすすめ人気ランキング10選【2026年最新版】</h1>
+          <p className="eyebrow">RAKUTEN PROTEIN RANKING</p>
+          <h1>楽天売れ筋プロテインランキングTOP10</h1>
           <p className="lead">
-            数あるプロテインの中から、溶けやすさ・味の飲みやすさ・コストパフォーマンスの3つを軸に比較した、おすすめ人気ランキングです。ホエイプロテインだけでなく、ソイプロテインやピープロテインといった植物性タイプも含めて紹介しているので、体質や目的に合わせて選び方の参考にしてください。
+            楽天市場で取り扱われているプロテインの中から、特徴・フレーバー・価格帯のバランスを見て10商品をランキング形式でまとめました。気になる商品は、商品名をタップすると特徴や香りの詳しい説明を確認できる商品ページに移動します。
           </p>
           <p className="lead">
-            気になる商品名をタップすると、特徴・スペック・香りの詳しい説明を確認できる商品ページに移動します。
+            掲載している価格は変動する場合があるため参考価格としてご案内しています。最新の価格・在庫は各商品の楽天ページでご確認ください。
           </p>
 
           <div className="criteria">
             <div className="criteria-item">
               <div className="num">POINT 01</div>
-              <div className="label">溶けやすさ</div>
+              <div className="label">特徴・成分のバランス</div>
             </div>
             <div className="criteria-item">
               <div className="num">POINT 02</div>
-              <div className="label">味・香りの飲みやすさ</div>
+              <div className="label">フレーバー・香りの豊富さ</div>
             </div>
             <div className="criteria-item">
               <div className="num">POINT 03</div>
-              <div className="label">続けやすい価格</div>
+              <div className="label">続けやすい価格帯</div>
             </div>
           </div>
         </div>
@@ -56,49 +55,51 @@ function HomePage() {
 
       <section className="ranking-section">
         <div className="wrap">
-          <ol className="ranking-list" aria-label="プロテイン人気ランキング">
+          <ol className="ranking-list" aria-label="楽天プロテイン売れ筋ランキング">
             {sorted.map((p) => (
-              <li key={p.id}>
-                <a
-                  className="rank-card spec-frame"
-                  href={`#/product/${p.id}`}
-                  aria-label={`${p.rank}位 ${p.name} の詳細を見る`}
-                >
-                  <div className="rank-card-inner">
-                    <div className={`rank-num ${rankClass(p.rank)}`}>
-                      <span className="n">{p.rank}</span>
-                      <span className="l">RANK</span>
+              <li key={p.id} className="rank-card spec-frame">
+                <div className="rank-card-inner">
+                  <div className={`rank-num ${rankClass(p.rank)}`}>
+                    <span className="n">{p.rank}</span>
+                    <span className="l">RANK</span>
+                  </div>
+                  <a className="rank-thumb" href={`#/product/${p.id}`} aria-label={`${p.name}の詳細を見る`}>
+                    <img src={getImage(p)} alt={`${p.name}のパッケージ画像`} loading="lazy" />
+                  </a>
+                  <div className="rank-body">
+                    <div className="brand">{p.brand}</div>
+                    <h2 className="name">
+                      <a href={`#/product/${p.id}`}>{p.name}</a>
+                    </h2>
+                    <p className="tagline">{p.tagline}</p>
+                    <div className="chip-row">
+                      {p.tags.map((t) => (
+                        <span className="chip" key={t}>{t}</span>
+                      ))}
                     </div>
-                    <div className="rank-thumb">
-                      <img src={getImage(p)} alt={`${p.name}のパッケージ画像`} loading="lazy" />
-                    </div>
-                    <div className="rank-body">
-                      <div className="brand">{p.brand}</div>
-                      <h2 className="name">{p.name}</h2>
-                      <p className="tagline">{p.tagline}</p>
-                      <div className="chip-row">
-                        {p.tags.map((t) => (
-                          <span className="chip" key={t}>{t}</span>
-                        ))}
+                    <div className="stat-row">
+                      <div className="stat">
+                        タイプ
+                        <strong>{p.type}</strong>
                       </div>
-                      <div className="stat-row">
-                        <div className="stat">
-                          評価
-                          <strong><Stars score={p.score} /></strong>
-                        </div>
-                        <div className="stat">
-                          参考価格
-                          <strong>¥{p.price.toLocaleString()}</strong>
-                        </div>
-                        <div className="stat">
-                          タンパク質/食
-                          <strong>{p.proteinPerServing}g</strong>
-                        </div>
-                        <span className="cta-link">商品を詳しく見る ›</span>
+                      <div className="stat">
+                        参考価格
+                        <strong>{p.price}</strong>
                       </div>
+                      <a href={`#/product/${p.id}`} className="cta-link">
+                        詳しく見る ›
+                      </a>
+                      <a
+                        href={p.rakutenUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rakuten-btn rakuten-btn-small"
+                      >
+                        楽天で見る
+                      </a>
                     </div>
                   </div>
-                </a>
+                </div>
               </li>
             ))}
           </ol>

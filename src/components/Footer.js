@@ -4,8 +4,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <span>© 2026 Protein Rank（サンプルサイト）</span>
-        <span>掲載価格・スコアはサンプルデータです</span>
+        <span>© 2026 Protein Rank</span>
       </div>
     </footer>
   );

@@ -1,16 +1,15 @@
 import React, { useEffect } from "react";
 import { PRODUCTS, getImage } from "../data/products";
-import Stars from "../components/Stars";
 
 function ProductPage({ id }) {
   const product = PRODUCTS.find((p) => String(p.id) === String(id));
 
   useEffect(() => {
     if (!product) return;
-    document.title = `${product.name}（${product.brand}）の特徴と香りを解説｜プロテインおすすめランキング`;
+    document.title = `${product.name}（${product.brand}）の特徴と香りを解説｜楽天売れ筋プロテインランキング`;
     const meta = document.getElementById("meta-desc");
     if (meta) {
-      meta.setAttribute("content", `${product.name}の特徴、スペック、香りの説明をまとめて紹介。${product.tagline}`);
+      meta.setAttribute("content", `${product.name}の特徴、香りの説明、楽天での購入リンクをまとめて紹介。${product.tagline}`);
     }
     window.scrollTo(0, 0);
   }, [product]);
@@ -38,7 +37,9 @@ function ProductPage({ id }) {
 
         <div className="product-hero">
           <div>
-            <img src={getImage(product)} alt={`${product.name}のパッケージ画像`} />
+            <a href={product.rakutenUrl} target="_blank" rel="noopener noreferrer">
+              <img src={getImage(product)} alt={`${product.name}のパッケージ画像`} />
+            </a>
           </div>
           <div>
             <span className="rank-tag">総合 {product.rank}位</span>
@@ -47,17 +48,23 @@ function ProductPage({ id }) {
             <p className="tagline">{product.tagline}</p>
 
             <div className="price-box">
-              <span className="price">¥{product.price.toLocaleString()}</span>
-              <span className="unit">／ {product.volume}</span>
+              <span className="price">{product.price}</span>
             </div>
 
-            <Stars score={product.score} />
-
-            <div className="chip-row" style={{ marginTop: 14 }}>
+            <div className="chip-row" style={{ marginTop: 4 }}>
               {product.tags.map((t) => (
                 <span className="chip" key={t}>{t}</span>
               ))}
             </div>
+
+            <a
+              href={product.rakutenUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rakuten-btn"
+            >
+              楽天市場で見る（最新価格・在庫を確認）
+            </a>
           </div>
         </div>
 
@@ -89,16 +96,8 @@ function ProductPage({ id }) {
                 <td>{product.volume}</td>
               </tr>
               <tr>
-                <th>タンパク質量（1食あたり）</th>
-                <td>{product.proteinPerServing}g</td>
-              </tr>
-              <tr>
-                <th>カロリー（1食あたり）</th>
-                <td>{product.kcalPerServing}kcal</td>
-              </tr>
-              <tr>
                 <th>参考価格</th>
-                <td>¥{product.price.toLocaleString()}</td>
+                <td>{product.price}</td>
               </tr>
             </tbody>
           </table>

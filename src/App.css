@@ -197,6 +197,7 @@ h1 {
 .rank-num.bronze { border-color: var(--bronze); color: var(--bronze); }
 
 .rank-thumb {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius);
@@ -438,6 +439,30 @@ h1 {
   font-size: 0.68rem;
   color: var(--accent-dark);
   font-weight: 700;
+}
+
+/* ---------- 楽天リンクボタン ---------- */
+.rakuten-btn {
+  display: inline-block;
+  margin-top: 18px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.rakuten-btn:hover,
+.rakuten-btn:focus-visible {
+  background: var(--accent-dark);
+}
+.rakuten-btn-small {
+  margin-top: 0;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 /* ---------- フッター ---------- */
